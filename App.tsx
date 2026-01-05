@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, Target, Trophy, Mic2, Smile, Grid, Gavel, Swords, Sparkles, AlertTriangle, Zap, MessageSquare, Globe, Volume2, Clock, Flower, Dice5, FileQuestion, Brain, Megaphone, User, ShieldCheck, Users, Wind, Heart, Archive, Feather, MousePointer, Palette, Search, Camera, Ghost, Map, Hash, Pause, Hand, Music, Star, Hammer, RefreshCw, Activity, Mic, CloudRain } from 'lucide-react';
+import { Rocket, Target, Trophy, Mic2, Smile, Grid, Swords, Zap, MessageSquare, Globe, Volume2, Flower, Dice5, FileQuestion, Brain, User, Users, Wind, Heart, Archive, Feather, MousePointer, Palette, Search, Camera, Ghost, Hash, Hand, Music, Star, Hammer, RefreshCw, Activity, Mic, CloudRain, PenTool, Sliders, Timer, Layers, Layout, Video, Clock } from 'lucide-react';
 
 import GameCard from './components/GameCard';
 import TeamRevealer from './games/TeamRevealer';
@@ -11,16 +11,11 @@ import IceBreaker from './games/IceBreaker';
 import EmojiCharades from './games/EmojiCharades';
 import VibeCourt from './games/VibeCourt';
 import CryptidWars from './games/CryptidWars';
-import CorpTarot from './games/CorpTarot';
-import MeetingBingo from './games/MeetingBingo';
 import Soundboard from './games/Soundboard';
-import BombTimer from './games/BombTimer';
 import ZenGarden from './games/ZenGarden';
 import ReviewRot from './games/ReviewRot';
 import MandelaEffect from './games/MandelaEffect';
-import TopicTerror from './games/TopicTerror';
 import ActivityDeck from './games/ActivityDeck';
-import LobbySimulator from './games/LobbySimulator';
 import GratitudeBox from './games/GratitudeBox';
 import GravityTyper from './games/GravityTyper';
 import PixelSand from './games/PixelSand';
@@ -39,92 +34,56 @@ import TypeMusic from './games/TypeMusic';
 import StarField from './games/StarField';
 import Telepathy from './games/Telepathy';
 import RainMaker from './games/RainMaker';
+import LiveCanvas from './games/LiveCanvas';
+import TeamSync from './games/TeamSync';
+import QuizShow from './games/QuizShow';
+import TextChain from './games/TextChain';
 
 import { GameRoute, GameCategory } from './types';
 
 const GAMES: GameRoute[] = [
-  // 1. Physics & Destruction
-  { id: 'gravity', title: 'Gravity Typer', description: 'Type words and watch them fall with physics.', icon: Feather, color: 'from-blue-700 to-slate-800', category: 'Physics & Destruction' },
-  { id: 'wall', title: 'Wall of Worry', description: 'Type stressors on bricks and smash them.', icon: Hammer, color: 'from-red-700 to-stone-800', category: 'Physics & Destruction', isTeam: true },
-  { id: 'ball', title: 'Decision Ball', description: 'Plinko physics to make team choices.', icon: Activity, color: 'from-yellow-600 to-orange-700', category: 'Physics & Destruction', isTeam: true },
-  { id: 'sand', title: 'Pixel Sand', description: 'Falling sand art simulation.', icon: MousePointer, color: 'from-yellow-600 to-orange-700', category: 'Physics & Destruction' },
+  // 1. Rapid Icebreakers
+  { id: 'wordcloud', title: 'Word Cloud Live', description: 'Visual temperature check. Type feelings, see them grow.', icon: Hash, color: 'from-blue-500 to-indigo-500', category: 'Rapid Icebreakers', isTeam: true },
+  { id: 'polarity', title: 'Polarity Slider', description: 'Visualizes diversity of thought (e.g. Morning vs Night).', icon: Sliders, color: 'from-pink-500 to-purple-500', category: 'Rapid Icebreakers', isTeam: true },
+  { id: 'gif', title: 'Gif Battle', description: 'Find the best GIF for the prompt.', icon: Video, color: 'from-fuchsia-500 to-rose-500', category: 'Rapid Icebreakers', isTeam: true },
+  { id: 'mappin', title: 'Where in the World', description: 'Drop a pin on your dream destination.', icon: Globe, color: 'from-emerald-500 to-teal-500', category: 'Rapid Icebreakers', isTeam: true },
+  { id: 'truths', title: 'Two Truths, One Lie', description: 'Vote on which statement is false.', icon: User, color: 'from-amber-500 to-orange-500', category: 'Rapid Icebreakers', isTeam: true },
+  { id: 'icebreaker', title: 'Question Deck', description: 'Deep questions to get to know each other.', icon: Mic2, color: 'from-orange-500 to-amber-600', category: 'Rapid Icebreakers', isTeam: true },
 
-  // 2. Audio & Music
-  { id: 'beat', title: 'Beat Maker', description: 'Collaborative 16-step sequencer.', icon: Music, color: 'from-cyan-600 to-blue-700', category: 'Audio & Music', isTeam: true },
-  { id: 'typemusic', title: 'Type Orchestra', description: 'Every letter plays a musical note.', icon: Music, color: 'from-violet-600 to-fuchsia-700', category: 'Audio & Music' },
-  { id: 'voice', title: 'Voice Visualizer', description: 'Microphone reactive geometry.', icon: Mic, color: 'from-emerald-500 to-teal-600', category: 'Audio & Music' },
-  { id: 'rain', title: 'Rainmaker', description: 'White noise ambience generator.', icon: CloudRain, color: 'from-slate-500 to-gray-600', category: 'Audio & Music' },
-  { id: 'sound', title: 'Soundboard', description: 'SFX for meetings (Airhorn etc).', icon: Volume2, color: 'from-zinc-500 to-zinc-700', category: 'Audio & Music', isTeam: true },
+  // 2. Team Cohesion
+  { id: 'scramble', title: 'Mission Scramble', description: 'Unscramble the company mission statement together.', icon: Layout, color: 'from-blue-600 to-cyan-600', category: 'Team Cohesion', isTeam: true },
+  { id: 'common', title: 'Common Ground', description: 'Find weird things you have in common.', icon: Users, color: 'from-teal-600 to-green-600', category: 'Team Cohesion', isTeam: true },
+  { id: 'kudowall', title: 'Kudo Wall Live', description: 'Post sticky notes of thanks to colleagues.', icon: Heart, color: 'from-rose-500 to-pink-500', category: 'Team Cohesion', isTeam: true },
+  { id: 'values', title: 'Values Vote', description: 'Vote on which company value matches the scenario.', icon: Vote, color: 'from-indigo-600 to-violet-600', category: 'Team Cohesion', isTeam: true },
+  { id: 'time', title: 'The Time Machine', description: 'Connect over career history and pop culture.', icon: Archive, color: 'from-slate-500 to-gray-600', category: 'Team Cohesion', isTeam: true },
+  { id: 'gratitude', title: 'Gratitude Bomb', description: 'Explosive positivity timer.', icon: Heart, color: 'from-rose-400 to-pink-600', category: 'Team Cohesion', isTeam: true },
 
-  // 3. Generative Art
-  { id: 'zen', title: 'Zen Garden', description: 'Interactive visual relaxation particles.', icon: Flower, color: 'from-indigo-400 to-purple-400', category: 'Generative Art' },
-  { id: 'etch', title: 'Neon Etch', description: 'Symmetrical kaleidoscope drawing tool.', icon: Palette, color: 'from-fuchsia-500 to-cyan-500', category: 'Generative Art' },
-  { id: 'star', title: 'Star Field', description: 'Create your own drifting galaxy.', icon: Star, color: 'from-slate-900 to-black', category: 'Generative Art' },
-  { id: 'cloud', title: 'Cloud Gazing', description: 'Look at clouds, say what you see.', icon: Wind, color: 'from-sky-400 to-blue-500', category: 'Generative Art', isTeam: true },
+  // 3. Creativity & Collaboration
+  { id: 'whiteboard', title: 'Collab Whiteboard', description: 'Draw concepts and guess together.', icon: PenTool, color: 'from-purple-500 to-indigo-500', category: 'Creativity & Collaboration', isTeam: true },
+  { id: 'caption', title: 'Caption This', description: 'Write the funniest caption for office photos.', icon: MessageSquare, color: 'from-yellow-500 to-amber-500', category: 'Creativity & Collaboration', isTeam: true },
+  { id: 'story', title: 'Story Chain', description: 'Write a chaotic story one sentence at a time.', icon: FileQuestion, color: 'from-cyan-500 to-blue-500', category: 'Creativity & Collaboration', isTeam: true },
+  { id: 'charades', title: 'Emoji Translator', description: 'Guess the phrase from the emojis.', icon: Smile, color: 'from-yellow-400 to-orange-500', category: 'Creativity & Collaboration', isTeam: true },
+  { id: 'swag', title: 'Design Swag', description: 'Draw the best (or worst) company t-shirt.', icon: Palette, color: 'from-fuchsia-500 to-pink-500', category: 'Creativity & Collaboration', isTeam: true },
+  { id: 'pitch', title: 'Pitch It', description: 'Sell a ridiculous product.', icon: Zap, color: 'from-blue-500 to-cyan-500', category: 'Creativity & Collaboration', isTeam: true },
 
-  // 4. Social & Sync
-  { id: 'mood', title: 'Mood Heatmap', description: 'Real-time team sentiment tracking.', icon: Activity, color: 'from-pink-500 to-orange-500', category: 'Social & Sync', isTeam: true },
-  { id: 'sync', title: 'Sync Clap', description: 'Visual metronome for team clapping.', icon: Hand, color: 'from-blue-500 to-indigo-600', category: 'Social & Sync', isTeam: true },
-  { id: 'telepathy', title: 'Telepathy Test', description: 'Match your choice with the computer.', icon: Brain, color: 'from-purple-500 to-indigo-500', category: 'Social & Sync' },
-  { id: 'gratitude', title: 'Gratitude Bomb', description: 'Explosive positivity timer.', icon: Heart, color: 'from-rose-400 to-pink-600', category: 'Social & Sync', isTeam: true },
-  { id: 'scavenger', title: 'Scavenger Hunt', description: 'Find digital or physical items fast.', icon: Search, color: 'from-emerald-600 to-teal-700', category: 'Social & Sync', isTeam: true },
+  // 4. Energy & Focus
+  { id: 'focus', title: 'Focus Finder', description: 'Find the hidden object in the office scene.', icon: Search, color: 'from-red-500 to-orange-500', category: 'Energy & Focus', isTeam: true },
+  { id: 'trivia', title: 'Rapid Fire Trivia', description: '10 questions in 60 seconds.', icon: Zap, color: 'from-yellow-500 to-amber-500', category: 'Energy & Focus', isTeam: true },
+  { id: 'price', title: 'Price is Right', description: 'Guess the price of office items.', icon: DollarSign, color: 'from-green-500 to-emerald-500', category: 'Energy & Focus', isTeam: true },
+  { id: 'debate', title: 'Debate Club', description: 'Argue for low-stakes topics (Pineapple on Pizza).', icon: MessageSquare, color: 'from-rose-500 to-red-500', category: 'Energy & Focus', isTeam: true },
+  { id: 'pulse', title: 'Team Pulse', description: 'Click in sync without talking.', icon: Activity, color: 'from-cyan-500 to-teal-500', category: 'Energy & Focus', isTeam: true },
+  { id: 'slowmo', title: 'Slow Mo Race', description: 'Move as slowly as possible.', icon: Clock, color: 'from-slate-500 to-slate-700', category: 'Energy & Focus', isTeam: true },
 
-  // 5. Text & Logic
-  { id: 'jargon', title: 'Jargon Buster', description: 'Translate human speech to Corporate.', icon: Hash, color: 'from-blue-800 to-slate-900', category: 'Text & Logic' },
-  { id: 'speed', title: 'Speed Reader', description: 'Train reading speed at 500wpm.', icon: Zap, color: 'from-yellow-500 to-red-500', category: 'Text & Logic' },
-  { id: 'excuse', title: 'Excuse Generator', description: 'Slot machine for ridiculous excuses.', icon: RefreshCw, color: 'from-indigo-500 to-blue-600', category: 'Text & Logic' },
-  { id: 'mandela', title: 'Mandela Effect', description: 'Visual memory quiz. Which is real?', icon: Brain, color: 'from-fuchsia-500 to-purple-600', category: 'Text & Logic', isTeam: true },
-  { id: 'review', title: 'Review Rot', description: 'Guess the product from the 1-star review.', icon: FileQuestion, color: 'from-red-500 to-orange-600', category: 'Text & Logic', isTeam: true },
-  { id: 'translator', title: 'Bad Translator', description: 'Guess the garbled quote.', icon: Globe, color: 'from-orange-500 to-amber-600', category: 'Text & Logic', isTeam: true },
-  { id: 'backward', title: 'Backward Words', description: 'Read reversed words, type them correctly.', icon: Hash, color: 'from-violet-500 to-purple-500', category: 'Text & Logic', isTeam: true },
-  { id: 'map', title: 'Memory Map', description: 'Draw the world map from memory.', icon: Map, color: 'from-emerald-500 to-green-600', category: 'Text & Logic', isTeam: true },
-
-  // 6. HR Utilities
-  { id: 'lobby', title: 'Lobby Simulator', description: 'Simulate a Game Lobby.', icon: Users, color: 'from-indigo-600 to-purple-700', category: 'HR Utilities', isTeam: true },
+  // 5. HR Utilities
   { id: 'revealer', title: 'Team Revealer', description: 'Cyber-style team sorting.', icon: Rocket, color: 'from-cyan-500 to-blue-600', category: 'HR Utilities', isTeam: true },
   { id: 'raffle', title: 'Raffle Engine', description: 'Sci-fi extraction for giveaways.', icon: Grid, color: 'from-violet-500 to-indigo-600', category: 'HR Utilities', isTeam: true },
   { id: 'talent', title: 'Scoreboard', description: 'Judge panel for talent shows.', icon: Trophy, color: 'from-green-500 to-emerald-600', category: 'HR Utilities', isTeam: true },
-  { id: 'timer', title: 'Bomb Timer', description: 'Stressful countdown for speakers.', icon: Clock, color: 'from-red-600 to-red-800', category: 'HR Utilities', isTeam: true },
-  
-  // Activity Decks (Grouped)
-  { id: 'truth', title: 'Truth or Dare', description: 'Wheel of fate for spicy questions.', icon: Target, color: 'from-pink-500 to-rose-600', category: 'Social & Sync', isTeam: true },
-  { id: 'icebreaker', title: 'Icebreaker', description: 'Deep questions deck.', icon: Mic2, color: 'from-orange-500 to-amber-600', category: 'Social & Sync', isTeam: true },
-  { id: 'charades', title: 'Emoji Charades', description: 'Guess the movie from emojis.', icon: Smile, color: 'from-yellow-400 to-orange-500', category: 'Text & Logic', isTeam: true },
-  { id: 'vibe', title: 'Vibe Court', description: 'Judge your coworkers guilty or innocent.', icon: Gavel, color: 'from-amber-700 to-yellow-800', category: 'Social & Sync', isTeam: true },
-  { id: 'cryptid', title: 'Cryptid Wars', description: 'RNG Battler: Employee vs Employee.', icon: Swords, color: 'from-green-600 to-emerald-800', category: 'Physics & Destruction', isTeam: true },
-  { id: 'tarot', title: 'Corp Tarot', description: 'Mystical career readings.', icon: Sparkles, color: 'from-purple-600 to-fuchsia-800', category: 'Text & Logic' },
-  { id: 'bingo', title: 'Meeting Bingo', description: 'Interactive buzzword board.', icon: Dice5, color: 'from-blue-400 to-blue-600', category: 'Text & Logic' },
-  
-  // Activity Deck Variants
-  { id: 'ick', title: 'The Ick', description: 'Debate professional dealbreakers.', icon: AlertTriangle, color: 'from-lime-500 to-green-600', category: 'Social & Sync', isTeam: true },
-  { id: 'pitch', title: 'Pitch It', description: 'Sell a product with a constraint.', icon: Zap, color: 'from-blue-500 to-cyan-500', category: 'Social & Sync', isTeam: true },
-  { id: 'nhie', title: 'Never Have I Ever', description: 'Workplace edition spicy questions.', icon: MessageSquare, color: 'from-rose-500 to-red-600', category: 'Social & Sync', isTeam: true },
-  { id: 'capsule', title: 'Time Capsule', description: 'Future memories & reflections.', icon: Archive, color: 'from-cyan-500 to-blue-500', category: 'Social & Sync' },
-  { id: 'silly', title: 'Silly Challenges', description: 'Physical challenges (Statues, Hats).', icon: Smile, color: 'from-yellow-400 to-amber-500', category: 'Social & Sync', isTeam: true },
-  { id: 'statues', title: 'Statues', description: 'Freeze when the music stops.', icon: Ghost, color: 'from-stone-500 to-stone-700', category: 'Social & Sync', isTeam: true },
-  { id: 'camo', title: 'Background Camo', description: 'Disappear into your background.', icon: Camera, color: 'from-green-800 to-stone-800', category: 'Social & Sync', isTeam: true },
-  { id: 'touchblue', title: 'Touch Blue', description: 'Find color, touch camera.', icon: Hand, color: 'from-blue-600 to-indigo-700', category: 'Social & Sync', isTeam: true },
-  { id: 'colorhunt', title: 'Color Hunt', description: 'Run and find colored objects.', icon: Palette, color: 'from-pink-500 to-rose-500', category: 'Social & Sync', isTeam: true },
-  { id: 'slowmo', title: 'Slow Mo Race', description: 'Move as slowly as possible.', icon: Clock, color: 'from-slate-500 to-slate-700', category: 'Social & Sync', isTeam: true },
-  { id: 'topic', title: 'Topic Terror', description: 'Improv timer. Talk for 60 seconds.', icon: Megaphone, color: 'from-yellow-400 to-orange-500', category: 'Text & Logic', isTeam: true },
+  { id: 'sound', title: 'Soundboard', description: 'SFX for meetings (Airhorn etc).', icon: Volume2, color: 'from-zinc-500 to-zinc-700', category: 'HR Utilities', isTeam: true },
 ];
 
-const CATEGORIES: GameCategory[] = ['Physics & Destruction', 'Audio & Music', 'Generative Art', 'Social & Sync', 'Text & Logic', 'HR Utilities'];
+const CATEGORIES: GameCategory[] = ['Rapid Icebreakers', 'Team Cohesion', 'Creativity & Collaboration', 'Energy & Focus', 'HR Utilities'];
 
-const Disclaimer: React.FC<{ onAccept: () => void }> = ({ onAccept }) => (
-  <div className="flex flex-col items-center justify-center h-full p-8 text-center max-w-2xl mx-auto">
-    <ShieldCheck size={64} className="text-cyan-500 mb-6" />
-    <h1 className="text-3xl font-black mb-6 tracking-widest uppercase">Legal Disclaimer & Usage Agreement</h1>
-    <div className="bg-slate-900 border border-slate-700 p-6 rounded-xl text-left text-slate-300 text-sm mb-8 overflow-y-auto max-h-[400px]">
-      <p className="mb-4"><strong>1. Educational & Entertainment Purpose Only:</strong> This application ("HR NEXUS") is a facilitator tool designed exclusively for educational, team-building, and entertainment purposes within a corporate or social setting.</p>
-      <p className="mb-4"><strong>2. User Responsibility:</strong> The Host (User) assumes full responsibility for the content, questions, and interactions facilitated through this tool.</p>
-      <p>By clicking "I ACCEPT", you acknowledge that you have read, understood, and agreed to these terms.</p>
-    </div>
-    <button onClick={onAccept} className="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-4 px-12 rounded-full uppercase tracking-widest shadow-lg transition-transform hover:scale-105">
-      I Accept These Terms
-    </button>
-  </div>
-);
+import { DollarSign, Vote } from 'lucide-react'; // Ensure import
 
 const AboutMe: React.FC<{ onBack: () => void }> = ({ onBack }) => (
   <div className="flex flex-col items-center justify-center h-full p-8 max-w-2xl mx-auto relative">
@@ -135,13 +94,12 @@ const AboutMe: React.FC<{ onBack: () => void }> = ({ onBack }) => (
     <h1 className="text-4xl font-black mb-2 text-white">THE CREATOR</h1>
     <h2 className="text-cyan-500 font-bold tracking-widest uppercase mb-8">HR Technology Developer</h2>
     <p className="text-slate-400 text-center leading-relaxed mb-8 text-lg">
-      Welcome to HR NEXUS v6.0. Expanded with 50+ unique physics, audio, and logic concepts.
+      Welcome to HR NEXUS v7.0. Optimized for Psychological Safety and Maximum Engagement.
     </p>
   </div>
 );
 
 const App: React.FC = () => {
-  const [hasAcceptedTerms, setHasAcceptedTerms] = useState(false);
   const [activeGame, setActiveGame] = useState<string | null>(null);
   const [showAbout, setShowAbout] = useState(false);
 
@@ -152,68 +110,53 @@ const App: React.FC = () => {
   };
 
   const renderContent = () => {
-    if (!hasAcceptedTerms) return <Disclaimer onAccept={() => setHasAcceptedTerms(true)} />;
     if (showAbout) return <AboutMe onBack={() => setShowAbout(false)} />;
     
     if (activeGame) {
         switch (activeGame) {
-            case 'lobby': return <LobbySimulator onBack={() => setActiveGame(null)} />;
+            // Utilities
             case 'revealer': return <TeamRevealer onBack={() => setActiveGame(null)} />;
-            case 'truth': return <TruthOrDare onBack={() => setActiveGame(null)} />;
             case 'raffle': return <RaffleEngine onBack={() => setActiveGame(null)} />;
             case 'talent': return <TalentScoreboard onBack={() => setActiveGame(null)} />;
+            case 'sound': return <Soundboard onBack={() => setActiveGame(null)} />;
+            
+            // Engines (Live Canvas)
+            case 'wordcloud': return <LiveCanvas mode="wordcloud" onBack={() => setActiveGame(null)} />;
+            case 'whiteboard': return <LiveCanvas mode="whiteboard" onBack={() => setActiveGame(null)} />;
+            case 'kudowall': return <LiveCanvas mode="kudowall" onBack={() => setActiveGame(null)} />;
+            case 'mappin': return <LiveCanvas mode="mappin" onBack={() => setActiveGame(null)} />;
+            case 'swag': return <LiveCanvas mode="swag" onBack={() => setActiveGame(null)} />;
+
+            // Engines (Team Sync)
+            case 'polarity': return <TeamSync mode="polarity" onBack={() => setActiveGame(null)} />;
+            case 'pulse': return <TeamSync mode="pulse" onBack={() => setActiveGame(null)} />;
+            case 'values': return <TeamSync mode="values" onBack={() => setActiveGame(null)} />;
+            case 'scramble': return <TeamSync mode="scramble" onBack={() => setActiveGame(null)} />;
+
+            // Engines (Quiz Show)
+            case 'trivia': return <QuizShow mode="trivia" onBack={() => setActiveGame(null)} />;
+            case 'price': return <QuizShow mode="price" onBack={() => setActiveGame(null)} />;
+            case 'focus': return <QuizShow mode="focus" onBack={() => setActiveGame(null)} />;
+            case 'time': return <QuizShow mode="time" onBack={() => setActiveGame(null)} />;
+
+            // Engines (Text Chain)
+            case 'story': return <TextChain mode="story" onBack={() => setActiveGame(null)} />;
+            case 'truths': return <TextChain mode="truths" onBack={() => setActiveGame(null)} />;
+
+            // Legacy / Standalone
             case 'icebreaker': return <IceBreaker onBack={() => setActiveGame(null)} />;
             case 'charades': return <EmojiCharades onBack={() => setActiveGame(null)} />;
-            case 'vibe': return <VibeCourt onBack={() => setActiveGame(null)} />;
-            case 'cryptid': return <CryptidWars onBack={() => setActiveGame(null)} />;
-            case 'tarot': return <CorpTarot onBack={() => setActiveGame(null)} />;
-            case 'bingo': return <MeetingBingo onBack={() => setActiveGame(null)} />;
-            case 'sound': return <Soundboard onBack={() => setActiveGame(null)} />;
-            case 'timer': return <BombTimer onBack={() => setActiveGame(null)} />;
-            case 'zen': return <ZenGarden onBack={() => setActiveGame(null)} />;
             case 'gratitude': return <GratitudeBox onBack={() => setActiveGame(null)} />;
-            case 'review': return <ReviewRot onBack={() => setActiveGame(null)} />;
-            case 'mandela': return <MandelaEffect onBack={() => setActiveGame(null)} />;
-            case 'topic': return <TopicTerror onBack={() => setActiveGame(null)} />;
             
-            // New Engines
-            case 'gravity': return <GravityTyper onBack={() => setActiveGame(null)} />;
-            case 'sand': return <PixelSand onBack={() => setActiveGame(null)} />;
-            case 'etch': return <NeonEtch onBack={() => setActiveGame(null)} />;
-            case 'excuse': return <ExcuseGenerator onBack={() => setActiveGame(null)} />;
-            case 'wall': return <StressWall onBack={() => setActiveGame(null)} />;
-            case 'beat': return <BeatMaker onBack={() => setActiveGame(null)} />;
-            case 'mood': return <MoodMap onBack={() => setActiveGame(null)} />;
-            case 'ball': return <DecisionBall onBack={() => setActiveGame(null)} />;
-            case 'jargon': return <JargonBot onBack={() => setActiveGame(null)} />;
-            case 'speed': return <SpeedReader onBack={() => setActiveGame(null)} />;
-            case 'sync': return <SyncClap onBack={() => setActiveGame(null)} />;
-            case 'voice': return <VoiceViz onBack={() => setActiveGame(null)} />;
-            case 'typemusic': return <TypeMusic onBack={() => setActiveGame(null)} />;
-            case 'star': return <StarField onBack={() => setActiveGame(null)} />;
-            case 'telepathy': return <Telepathy onBack={() => setActiveGame(null)} />;
-            case 'rain': return <RainMaker onBack={() => setActiveGame(null)} />;
-
-            // Activity Deck Variants
-            case 'ick': return <ActivityDeck mode="ick" onBack={() => setActiveGame(null)} />;
+            // Activity Decks
+            case 'gif': return <ActivityDeck mode="gif" onBack={() => setActiveGame(null)} />;
+            case 'debate': return <ActivityDeck mode="debate" onBack={() => setActiveGame(null)} />;
+            case 'common': return <ActivityDeck mode="common" onBack={() => setActiveGame(null)} />;
             case 'pitch': return <ActivityDeck mode="pitch" onBack={() => setActiveGame(null)} />;
-            case 'nhie': return <ActivityDeck mode="nhie" onBack={() => setActiveGame(null)} />;
-            case 'translator': return <ActivityDeck mode="translator" onBack={() => setActiveGame(null)} />;
-            case 'capsule': return <ActivityDeck mode="capsule" onBack={() => setActiveGame(null)} />;
-            case 'silly': return <ActivityDeck mode="silly" onBack={() => setActiveGame(null)} />;
             
-            // Mini Challenge Wrapper
-            case 'scavenger':
-            case 'camo':
-            case 'colorhunt':
-            case 'cloud':
-            case 'map':
-            case 'backward':
-            case 'statues':
-            case 'silent':
-            case 'touchblue':
-            case 'slowmo':
-                return <MiniChallenge mode={activeGame} onBack={() => setActiveGame(null)} />;
+            // Mini Challenges
+            case 'caption': return <MiniChallenge mode="caption" onBack={() => setActiveGame(null)} />;
+            case 'slowmo': return <MiniChallenge mode="slowmo" onBack={() => setActiveGame(null)} />;
 
             default: return null;
         }
@@ -235,7 +178,7 @@ const App: React.FC = () => {
                     <div>
                         <div className="flex items-center gap-3 mb-2">
                             <div className="w-2 h-8 bg-cyan-500 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.5)]" />
-                            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white font-['Rajdhani']">HR NEXUS <span className="text-slate-600 font-normal text-lg ml-2">v6.0</span></h1>
+                            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white font-['Rajdhani']">HR NEXUS <span className="text-slate-600 font-normal text-lg ml-2">v7.0</span></h1>
                         </div>
                         <p className="text-slate-400 text-sm md:text-base max-w-xl">
                             The Ultimate Engagement Suite. {GAMES.length} Interactive Tools.
@@ -277,7 +220,7 @@ const App: React.FC = () => {
     <div className="h-screen w-screen bg-slate-950 text-white overflow-hidden font-sans selection:bg-cyan-500 selection:text-black">
       <AnimatePresence mode="wait">
         <motion.div 
-            key={hasAcceptedTerms ? (activeGame || 'dashboard') : 'disclaimer'}
+            key={activeGame || 'dashboard'}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

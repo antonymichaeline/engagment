@@ -18,40 +18,20 @@ const GAMES: Record<string, MiniGameConfig> = {
         prompts: ["Find a photo of a sunset", "Find a meme you saved", "Find a PDF with a boring name", "Find a photo of food", "Find a file older than 5 years"],
         timer: 60, help: "Host reads the prompt. Everyone races to find that file/photo on their computer and share their screen.", color: "bg-emerald-900", actionLabel: "Next Hunt"
     },
-    'camo': {
-        id: 'camo', title: 'Background Camo',
-        prompts: ["Match your shirt", "Become a floating head", "Blend into a forest", "Disappear completely"],
-        timer: 90, help: "Change your Zoom/Teams virtual background to match your outfit so you disappear.", color: "bg-stone-900", actionLabel: "New Challenge"
+    'caption': {
+        id: 'caption', title: 'Caption This',
+        prompts: ["https://images.unsplash.com/photo-1541185933-710f509261fc?w=800", "https://images.unsplash.com/photo-1517423568366-eb51fb4a6e25?w=800", "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=800"],
+        timer: 0, help: "Show the image. Teams must type the funniest caption in the chat.", color: "bg-amber-900", actionLabel: "Next Image"
     },
     'colorhunt': {
         id: 'colorhunt', title: 'The Color Hunt',
         prompts: ["Find something TEAL", "Find something NEON", "Find something SPARKLY", "Find something ORGANIC", "Find something ROUND"],
         timer: 30, help: "Run around your house! Find an object matching the prompt and hold it up to the camera before time runs out.", color: "bg-pink-900", actionLabel: "Next Color"
     },
-    'cloud': {
-        id: 'cloud', title: 'Cloud Gazing',
-        prompts: ["https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?w=800", "https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=800", "https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=800"],
-        timer: 0, help: "Look at the cloud image. Type in the chat what shape you see (e.g. 'A bunny eating pizza').", color: "bg-sky-900", actionLabel: "Next Cloud"
-    },
-    'map': {
-        id: 'map', title: 'Map From Memory',
-        prompts: ["Draw the World Map", "Draw your Country", "Draw your Office Floorplan", "Draw the Logo of a famous brand"],
-        timer: 120, help: "Open Paint or a Whiteboard. Try to draw the prompt from memory. Compare results.", color: "bg-blue-900", actionLabel: "Next Map"
-    },
-    'backward': {
-        id: 'backward', title: 'Backward Words',
-        prompts: ["TEAM", "COFFEE", "SYNERGY", "DEADLINE", "ZOOM", "FRIDAY"],
-        timer: 0, help: "Host reads the word BACKWARDS (e.g. 'MAET'). Team must type the correct word ('TEAM') in chat.", color: "bg-purple-900", actionLabel: "Next Word"
-    },
     'statues': {
         id: 'statues', title: 'Statues',
         prompts: ["Working hard", "Surprised cat", "Victory pose", "Thinking deeply", "Asleep"],
         timer: 10, help: "When the countdown hits zero, FREEZE in the pose described. Hold it until the host says relax.", color: "bg-orange-900", actionLabel: "New Pose"
-    },
-    'silent': {
-        id: 'silent', title: 'Silent 60',
-        prompts: ["Breathe", "Observe", "Relax", "Listen"],
-        timer: 60, help: "Sit in total silence for 60 seconds. No typing, no talking. Just exist.", color: "bg-black", actionLabel: "Start Silence"
     },
     'touchblue': {
         id: 'touchblue', title: 'Touch Blue',
@@ -149,7 +129,7 @@ const MiniChallenge: React.FC<{ mode: string, onBack: () => void }> = ({ mode, o
                                 <img src={current} alt="Prompt" className="max-h-[50vh] rounded-xl shadow-2xl border-4 border-white/10" />
                             ) : (
                                 <div className="text-4xl md:text-7xl font-black text-white drop-shadow-lg tracking-tight leading-tight text-center break-words w-full">
-                                    {mode === 'backward' ? current.split('').reverse().join('') : current}
+                                    {current}
                                 </div>
                             )}
                         </div>

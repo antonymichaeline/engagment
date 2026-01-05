@@ -1,5 +1,5 @@
 
-export type GameCategory = 'Physics & Destruction' | 'Audio & Music' | 'Generative Art' | 'Social & Sync' | 'Text & Logic' | 'HR Utilities';
+export type GameCategory = 'Rapid Icebreakers' | 'Team Cohesion' | 'Creativity & Collaboration' | 'Energy & Focus' | 'HR Utilities';
 
 export interface GameRoute {
   id: string;
@@ -8,7 +8,7 @@ export interface GameRoute {
   icon: any;
   color: string;
   category: GameCategory;
-  isTeam?: boolean; // New flag for multiplayer highlighting
+  isTeam?: boolean; 
 }
 
 export interface Team {
