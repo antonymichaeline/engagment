@@ -1,0 +1,7 @@
+{
+  "name": "HR NEXUS - Engagement Suite",
+  "description": "A premium suite of interactive games and tools for HR professionals to host engaging online team events.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
