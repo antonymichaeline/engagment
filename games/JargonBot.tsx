@@ -17,7 +17,42 @@ const DEFAULT_DICTIONARY: Record<string, string> = {
     "yes": "aligned",
     "problem": "opportunity",
     "change": "pivot",
-    "team": "human capital"
+    "team": "human capital",
+    "stop": "put a pin in it",
+    "start": "hit the ground running",
+    "try": "give it 110%",
+    "idea": "thought leadership",
+    "work": "action items",
+    "think": "ideate",
+    "plan": "roadmap",
+    "goal": "north star",
+    "money": "revenue stream",
+    "expensive": "premium investment",
+    "cheap": "cost-effective",
+    "fast": "agile",
+    "slow": "deliberate pace",
+    "hard": "challenging",
+    "easy": "low hanging fruit",
+    "understand": "grok",
+    "agree": "on the same page",
+    "disagree": "offering a counter-perspective",
+    "maybe": "tentative placeholder",
+    "check": "sanity check",
+    "send": "ping",
+    "ask": "reach out",
+    "tell": "cascade information",
+    "finished": "shipped",
+    "broken": "feature not bug",
+    "old": "legacy",
+    "new": "cutting edge",
+    "friend": "strategic partner",
+    "enemy": "competitor",
+    "boss": "stakeholder",
+    "worker": "resource",
+    "fired": "transitioned",
+    "hired": "onboarded",
+    "learn": "upskill",
+    "teach": "knowledge transfer"
 };
 
 const JargonBot: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -53,7 +88,7 @@ const JargonBot: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         Object.keys(dictionary).forEach(key => {
             text = text.replace(new RegExp(`\\b${key}\\b`, 'gi'), dictionary[key]);
         });
-        const fillers = ["moving forward,", "holistically,", "synergistically,"];
+        const fillers = ["moving forward,", "holistically,", "synergistically,", "at the end of the day,", "fundamentally,", "from a high level,"];
         text = fillers[Math.floor(Math.random()*fillers.length)] + " " + text;
         setOutput(text.toUpperCase());
     };

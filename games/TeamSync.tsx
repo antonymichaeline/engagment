@@ -12,6 +12,54 @@ const CONFIG: Record<Mode, {title: string, help: string, icon: any}> = {
     scramble: { title: "Mission Scramble", help: "Unscramble the sentence by clicking the words in the correct order. A fun way to reinforce team goals.", icon: AlignLeft }
 };
 
+const SCRAMBLE_SENTENCES = [
+    "Innovation distinguishes between a leader and a follower",
+    "Teamwork makes the dream work",
+    "Success is not final failure is not fatal",
+    "Quality means doing it right when no one is looking",
+    "Alone we can do so little together we can do so much",
+    "Creativity is intelligence having fun",
+    "The best way to predict the future is to create it",
+    "Great things in business are never done by one person",
+    "Growth is never by mere chance it is the result of forces working together",
+    "Talent wins games but teamwork and intelligence win championships",
+    "If everyone is moving forward together then success takes care of itself",
+    "Coming together is a beginning keeping together is progress working together is success",
+    "None of us is as smart as all of us",
+    "Hard work beats talent when talent does not work hard",
+    "Satisfaction lies in the effort not in the attainment",
+    "Do not find fault find a remedy",
+    "In the middle of difficulty lies opportunity",
+    "It always seems impossible until it is done",
+    "Believe you can and you are halfway there",
+    "The only way to do great work is to love what you do",
+    "Action is the foundational key to all success",
+    "Well done is better than well said",
+    "Opportunities do not happen you create them",
+    "Do not count the days make the days count",
+    "Small deeds done are better than great deeds planned",
+    "Energy and persistence conquer all things",
+    "Failure is the condiment that gives success its flavor",
+    "Make each day your masterpiece",
+    "To improve is to change to be perfect is to change often",
+    "Simplicity is the ultimate sophistication",
+    "The secret of getting ahead is getting started",
+    "Try to be a rainbow in someones cloud",
+    "Leadership is the capacity to translate vision into reality",
+    "Your most unhappy customers are your greatest source of learning",
+    "Technology is best when it brings people together",
+    "We rise by lifting others",
+    "Resilience is the capacity to recover quickly from difficulties",
+    "Integrity is doing the right thing even when no one is watching",
+    "Collaboration allows us to know more than we are capable of knowing by ourselves",
+    "Empower every person and every organization on the planet to achieve more",
+    "Feedback is the breakfast of champions",
+    "Stay hungry stay foolish",
+    "Move fast and break things",
+    "Culture eats strategy for breakfast",
+    "Work hard be kind and amazing things will happen"
+];
+
 const TeamSync: React.FC<{ mode: Mode, onBack: () => void }> = ({ mode, onBack }) => {
     const config = CONFIG[mode];
     const [showHelp, setShowHelp] = useState(true);
@@ -29,13 +77,20 @@ const TeamSync: React.FC<{ mode: Mode, onBack: () => void }> = ({ mode, onBack }
     const valuesOpts = ["Customer First", "Integrity", "Innovation", "One Team"];
 
     // Scramble State
-    const mission = "To empower every person on the planet to achieve more";
+    const [currentSentence, setCurrentSentence] = useState("");
     const [scrambled, setScrambled] = useState<string[]>([]);
     const [solution, setSolution] = useState<string[]>([]);
     
+    const startScramble = () => {
+        const sentence = SCRAMBLE_SENTENCES[Math.floor(Math.random() * SCRAMBLE_SENTENCES.length)];
+        setCurrentSentence(sentence);
+        setScrambled(sentence.split(' ').sort(() => 0.5 - Math.random()));
+        setSolution([]);
+    };
+
     useEffect(() => {
         if(mode === 'scramble') {
-            setScrambled(mission.split(' ').sort(() => 0.5 - Math.random()));
+            startScramble();
         }
     }, [mode]);
 
@@ -46,11 +101,21 @@ const TeamSync: React.FC<{ mode: Mode, onBack: () => void }> = ({ mode, onBack }
     };
 
     const handleScrambleClick = (word: string) => {
-        const correctWord = mission.split(' ')[solution.length];
+        const targetWords = currentSentence.split(' ');
+        const correctWord = targetWords[solution.length];
+        
         if(word === correctWord) {
             setSolution([...solution, word]);
-            setScrambled(scrambled.filter(w => w !== word)); // Remove one instance
-            if(solution.length + 1 === mission.split(' ').length) confetti();
+            
+            // Remove only one instance of the word from scrambled
+            const idx = scrambled.indexOf(word);
+            if (idx > -1) {
+                const newScrambled = [...scrambled];
+                newScrambled.splice(idx, 1);
+                setScrambled(newScrambled);
+            }
+
+            if(solution.length + 1 === targetWords.length) confetti();
         } else {
             // Shake effect or error
             const el = document.getElementById('scramble-area');
@@ -155,7 +220,7 @@ const TeamSync: React.FC<{ mode: Mode, onBack: () => void }> = ({ mode, onBack }
                     </div>
                     
                     {scrambled.length === 0 && (
-                        <button onClick={() => {setSolution([]); setScrambled(mission.split(' ').sort(() => 0.5 - Math.random()))}} className="mt-12 bg-white text-black px-8 py-3 rounded-full font-bold">
+                        <button onClick={startScramble} className="mt-12 bg-white text-black px-8 py-3 rounded-full font-bold transition-transform hover:scale-105">
                             Play Again
                         </button>
                     )}

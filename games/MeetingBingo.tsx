@@ -5,11 +5,16 @@ import confetti from 'canvas-confetti';
 import HelpModal from '../components/HelpModal';
 
 const PHRASES = [
-    "You're on mute", "Can you see my screen?", "Sorry, go ahead", "Echo noise", "Child/Pet appearance",
-    "Can we take this offline?", "Circle back", "Is [Name] joining?", "Awkward silence", "Next slide please",
-    "Hard stop", "Low hanging fruit", "Synergy", "Bandwidth", "Deep dive",
-    "Touch base", "Win-win", "Thought leader", "Pivot", "Unprecedented times",
-    "Digital transformation", "Best practice", "Moving the needle", "Drill down", "Action item"
+    "You're on mute", "Can you see my screen?", "Sorry, go ahead", "Can you hear me?", "Background noise",
+    "Child or Pet appearance", "Can we take this offline?", "Circle back", "Is [Name] joining?", "Awkward silence",
+    "Next slide please", "Hard stop", "Low hanging fruit", "Synergy", "Bandwidth",
+    "Deep dive", "Touch base", "Win-win", "Thought leader", "Pivot",
+    "Digital transformation", "Best practice", "Moving the needle", "Drill down", "Action item",
+    "Let's unpack this", "Think outside the box", "Blue sky thinking", "Paradigm shift", "Scalable",
+    "Agile", "Ping me", "At the end of the day", "Boil the ocean", "Alignment",
+    "Disconnect", "Value add", "Deliverables", "Timeline", "Granular",
+    "Learnings", "Bio break", "Echo", "I think you're frozen", "Can you repeat that?",
+    "Let's park that", "In the loop", "Leverage", "Wheelhouse", "Sync up"
 ];
 
 const MeetingBingo: React.FC<{ onBack: () => void }> = ({ onBack }) => {
